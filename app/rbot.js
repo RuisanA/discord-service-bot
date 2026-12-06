@@ -68,21 +68,11 @@ const client = new Client({
     type: 'PLAYING',
     name: `R SERVER/配布`
   });
-    const embed = new MessageEmbed()
-  .setTitle("BOT ONLINE ログ")
-  .setDescription(">>> ```diff\nBOTが起動されました　　　　　``````diff\n+ BOT導入サーバー数:" + client.guilds.cache.size + "\n+ ユーザー数:" + client.users.cache.size + "```" + moment().format("YYYY-MM-DD HH:mm:ss"))
-  .setThumbnail(client.user.displayAvatarURL())
-  .setColor("RANDOM")
-  client.channels.cache.get("1209002367886827520").send({ embeds: [ embed ] })
   client.guilds.cache.size
   client.user.setStatus('online');
 });
 
 const prefix = "r.";
-
-client
-  .on("debug", console.log)
-  .on("warn", console.log)
 
 client.on('ready', async () => {
   try {
