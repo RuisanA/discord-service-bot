@@ -62,6 +62,19 @@ const client = new Client({
     Intents.FLAGS.GUILD_MESSAGE_REACTIONS, Intents.FLAGS.GUILD_MEMBERS, Intents.FLAGS.GUILD_VOICE_STATES],
 });
 
+http
+  .createServer(function (request, response) {
+    try {
+      response.writeHead(200, { "Content-Type": "text/plain;charset=utf-8" });
+      response.end(
+        `ログイン`
+      );
+    } catch (e) {
+      console.log(e);
+    }
+  })
+  .listen(3000);
+
   client.on('ready', client => {
   console.log(`==== ログイン: ${client.user.tag} ====`)
   client.user.setActivity({
